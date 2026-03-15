@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:insatgram_feed_clone/features/feed/domain/entities/post.dart';
 import 'post_actions_widget.dart';
 import 'post_header_widget.dart';
@@ -28,7 +29,7 @@ class PostCardWidget extends StatelessWidget {
 
           // Caption
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
+            padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 6.h),
             child: RichText(
               text: TextSpan(
                 children: [
@@ -55,10 +56,13 @@ class PostCardWidget extends StatelessWidget {
 
           // View all comments
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+            padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 12.h),
             child: Text(
               'View all ${post.commentCount} comments',
-              style: const TextStyle(color: Colors.white38, fontSize: 13),
+              style: TextStyle(
+                color: Colors.white38,
+                fontSize: 13.sp,
+              ),
             ),
           ),
 

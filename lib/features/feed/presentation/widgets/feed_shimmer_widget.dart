@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shimmer/shimmer.dart';
 
 /// Shimmer loading placeholder that mimics the full feed
@@ -39,15 +40,15 @@ class _StoriesShimmer extends StatelessWidget {
       baseColor: _baseColor,
       highlightColor: _highlightColor,
       child: Container(
-        height: 120,
+        height: 120.h,
         color: Colors.black,
         child: ListView.builder(
           scrollDirection: Axis.horizontal,
           physics: const NeverScrollableScrollPhysics(),
-          padding: const EdgeInsets.symmetric(horizontal: 10),
+          padding: EdgeInsets.symmetric(horizontal: 10.w),
           itemCount: 7,
           itemBuilder: (_, index) => Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
+            padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 6.h),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -57,14 +58,14 @@ class _StoriesShimmer extends StatelessWidget {
                   children: [
                     // Outer ring
                     Container(
-                      padding: const EdgeInsets.all(3),
+                      padding: EdgeInsets.all(3.w),
                       decoration: const BoxDecoration(
                         color: Colors.white, // shimmer will animate over this
                         shape: BoxShape.circle,
                       ),
                       child: Container(
-                        width: 85,
-                        height: 85,
+                        width: 85.w,
+                        height: 85.w,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(color: Colors.black, width: 3),
@@ -75,9 +76,10 @@ class _StoriesShimmer extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 // Username bar
+                // Username bar
                 Container(
-                  width: 54,
-                  height: 9,
+                  width: 54.w,
+                  height: 9.h,
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(4),
@@ -111,13 +113,13 @@ class _PostShimmer extends StatelessWidget {
           children: [
             // ── Header row: avatar + name lines ──────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 8.h),
               child: Row(
                 children: [
                   // Profile picture circle
                   Container(
-                    width: 38,
-                    height: 38,
+                    width: 38.w,
+                    height: 38.w,
                     decoration: const BoxDecoration(
                       color: Colors.white,
                       shape: BoxShape.circle,
@@ -143,17 +145,17 @@ class _PostShimmer extends StatelessWidget {
 
             // ── Post image area (matches PostImageWidget height) ──────────
             Container(
-              height: 400,
+              height: 400.h,
               color: Colors.white,
             ),
 
             // ── Action icons row ─────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+              padding: EdgeInsets.fromLTRB(12.w, 12.h, 12.w, 6.h),
               child: Row(
                 children: [
                   _shimmerBox(width: 26, height: 26, radius: 4),
-                  const SizedBox(width: 16),
+                  SizedBox(width: 16.w),
                   _shimmerBox(width: 26, height: 26, radius: 4),
                   const SizedBox(width: 16),
                   _shimmerBox(width: 26, height: 26, radius: 4),
@@ -165,24 +167,24 @@ class _PostShimmer extends StatelessWidget {
 
             // ── Likes count ──────────────────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-              child: _shimmerBox(width: 90, height: 10),
+              padding: EdgeInsets.fromLTRB(12.w, 4.h, 12.w, 4.h),
+              child: _shimmerBox(width: 90.w, height: 10.h),
             ),
 
             // ── Caption: username + text ─────────────────────────────────
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 2, 12, 4),
+              padding: EdgeInsets.fromLTRB(12.w, 2.h, 12.w, 4.h),
               child: Row(
                 children: [
-                  _shimmerBox(width: 80, height: 10),
-                  const SizedBox(width: 6),
-                  _shimmerBox(width: 160, height: 10),
+                  _shimmerBox(width: 80.w, height: 10.h),
+                  SizedBox(width: 6.w),
+                  _shimmerBox(width: 160.w, height: 10.h),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-              child: _shimmerBox(width: 140, height: 9),
+              padding: EdgeInsets.fromLTRB(12.w, 0, 12.w, 10.h),
+              child: _shimmerBox(width: 140.w, height: 9.h),
             ),
 
             // ── Divider ──────────────────────────────────────────────────

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// A horizontal list of story circles mimicking Instagram's story bar.
 class StoryBarWidget extends StatelessWidget {
@@ -19,17 +20,17 @@ class StoryBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 120,
+      height: 120.h,
       color: Colors.black,
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: EdgeInsets.symmetric(horizontal: 8.w),
         itemCount: _stories.length,
         itemBuilder: (context, index) {
           final story = _stories[index];
           final isFirst = index == 0;
           return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 6),
+            padding: EdgeInsets.symmetric(horizontal: 5.w, vertical: 6.h),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -37,7 +38,7 @@ class StoryBarWidget extends StatelessWidget {
                   alignment: Alignment.center,
                   children: [
                     Container(
-                        padding: EdgeInsets.all(3),
+                        padding: EdgeInsets.all(3.w),
                         decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: isFirst ? Colors.grey.shade700 : null,
@@ -58,8 +59,8 @@ class StoryBarWidget extends StatelessWidget {
                         ),
                         child: 
                         Container(
-                          width: 85,
-                          height: 85,
+                          width: 85.w,
+                          height: 85.w,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(color: Colors.black, width: 3),
@@ -105,8 +106,9 @@ class StoryBarWidget extends StatelessWidget {
                 Text(
                   isFirst ? 'Your story' : story['username']!,
                   style: TextStyle(
-                    color: isFirst ? Colors.grey.shade600 : Colors.grey.shade400,
-                    fontSize: 10,
+                    color:
+                        isFirst ? Colors.grey.shade600 : Colors.grey.shade400,
+                    fontSize: 10.sp,
                     fontWeight: FontWeight.bold,
                   ),
                   overflow: TextOverflow.ellipsis,

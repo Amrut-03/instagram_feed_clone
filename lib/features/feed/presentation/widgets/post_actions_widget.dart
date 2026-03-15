@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:insatgram_feed_clone/features/feed/domain/entities/post.dart';
 
 import '../bloc/feed_bloc.dart';
@@ -104,7 +105,8 @@ class _PostActionsWidgetState extends State<PostActionsWidget>
     final post = widget.post;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding:
+          EdgeInsets.symmetric(horizontal: 12.w, vertical: 8.h),
       child: Row(
         children: [
           // ── Like ──────────────────────────────────────────────
@@ -126,7 +128,7 @@ class _PostActionsWidgetState extends State<PostActionsWidget>
               ),
             ),
           ),
-          const SizedBox(width: 6),
+          SizedBox(width: 6.w),
           Text(
             _formatCount(post.likesCount),
             style: const TextStyle(
@@ -135,7 +137,7 @@ class _PostActionsWidgetState extends State<PostActionsWidget>
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16.w),
 
           // ── Comment ───────────────────────────────────────────
           GestureDetector(
@@ -150,7 +152,7 @@ class _PostActionsWidgetState extends State<PostActionsWidget>
               ),
             ),
           ),
-          const SizedBox(width: 6),
+          SizedBox(width: 6.w),
           Text(
             _formatCount(post.commentCount),
             style: const TextStyle(
@@ -159,7 +161,7 @@ class _PostActionsWidgetState extends State<PostActionsWidget>
               fontWeight: FontWeight.w600,
             ),
           ),
-          const SizedBox(width: 16),
+          SizedBox(width: 16.w),
 
           // ── Share ─────────────────────────────────────────────
           GestureDetector(

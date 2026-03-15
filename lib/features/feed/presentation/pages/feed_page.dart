@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../bloc/feed_bloc.dart';
@@ -130,20 +131,21 @@ class _FeedPageState extends State<FeedPage> {
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
-      leading: Icon(Icons.add, color: Colors.white, size: 30),
+      leading: Icon(Icons.add, color: Colors.white, size: 28.sp),
       centerTitle: true,
       backgroundColor: Colors.black,
       elevation: 0,
       title: SvgPicture.asset(
         AppAssets.instagramWordmarkSvg,
-        height: 28,
+        height: 28.h,
         colorFilter: const ColorFilter.mode(Colors.white, BlendMode.srcIn),
       ),
       actions: [
         // Notifications (heart) icon
         IconButton(
           tooltip: 'Notifications',
-          icon: const Icon(Icons.favorite_border, color: Colors.white, size: 26),
+          icon: Icon(Icons.favorite_border,
+              color: Colors.white, size: 24.sp),
           onPressed: () {},
         ),  
       ],
@@ -161,14 +163,15 @@ class _FeedPageState extends State<FeedPage> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.wifi_off_rounded, color: Colors.white38, size: 60),
-          const SizedBox(height: 12),
+          Icon(Icons.wifi_off_rounded,
+              color: Colors.white38, size: 60.sp),
+          SizedBox(height: 12.h),
           Text(
             message,
             style: const TextStyle(color: Colors.white54),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: 16.h),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF0095F6),

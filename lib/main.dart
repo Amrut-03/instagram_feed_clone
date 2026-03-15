@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'features/feed/data/datasources/mock_post_data_source.dart';
 import 'features/feed/data/repositories/post_repository_impl.dart';
@@ -21,20 +22,28 @@ class MyApp extends StatelessWidget {
     final repository = PostRepositoryImpl(dataSource: dataSource);
     final getPosts = GetPosts(repository);
 
-    return MaterialApp(
-      title: 'Instagram Feed',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: Colors.black,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.black,
-          elevation: 0,
-        ),
-      ),
-      home: BlocProvider(
-        create: (_) => FeedBloc(getPosts: getPosts),
-        child: const FeedPage(),
-      ),
+    return ScreenUtilInit(
+      designSize: const Size(390, 844), // iPhone 12 / common tall phone
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp(
+          title: 'Instagram Feed',
+          debugShowCheckedModeBanner: false,
+          theme: ThemeData.dark().copyWith(
+            scaffoldBackgroundColor: Colors.black,
+            appBarTheme: const AppBarTheme(
+              backgroundColor: Colors.black,
+              elevation: 0,
+            ),
+          ),
+          home: BlocProvider(
+            create: (_) => FeedBloc(getPosts: getPosts),
+            child: child,
+          ),
+        );
+      },
+      child: const FeedPage(),
     );
   }
 }
